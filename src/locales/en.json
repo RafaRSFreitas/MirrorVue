@@ -9,48 +9,48 @@
   "settings": {
     "language": "Language",
     "allowLandscape": "Allow landscape mode",
-    "landscapeDescription": "Allow the interface to rotate when the device is turned.",
+    "landscapeDescription": "Let the screen rotate when you turn your device sideways.",
     "keepAwake": "Keep screen awake",
-    "awakeDescription": "Prevent the screen from dimming or sleeping while MirrorVue is in the foreground."
+    "awakeDescription": "Stop the screen from dimming or locking while MirrorVue is open."
   },
   "gestures": {
-    "doubleTap": "Double-tap the mirror to show or hide the controls.",
-    "zoom": "Spread two fingers apart on the live mirror to zoom in. Pinch them together to zoom out.",
-    "brightness": "Slide two fingers up together on the live mirror to brighten the screen, or down to dim it."
+    "doubleTap": "Double-tap anywhere on the mirror to show or hide the controls.",
+    "zoom": "Spread two fingers apart to zoom in, or pinch them together to zoom out.",
+    "brightness": "Slide two fingers up to brighten the screen, or down to dim it."
   },
   "about": {
     "version": "Version",
     "developer": "Developer:",
-    "description": "MirrorVue turns your Android device into a fullscreen digital mirror using the front-facing camera.",
-    "privacy": "Privacy: the camera preview is displayed locally. MirrorVue does not upload or transmit your image or video."
+    "description": "MirrorVue uses your front camera to turn your Android device into a full-screen mirror.",
+    "privacy": "Privacy: your image never leaves your device. MirrorVue doesn't upload or share it."
   },
   "camera": {
-    "permissionTitle": "Camera permission needed",
-    "permissionMessage": "MirrorVue needs camera access to show your mirror. Allow access to continue.",
+    "permissionTitle": "Camera access needed",
+    "permissionMessage": "MirrorVue uses your front camera as a mirror. Allow camera access to continue.",
     "allowAccess": "Allow camera access",
     "openSettings": "Open settings",
     "inUse": "Camera is in use",
     "unavailable": "Camera unavailable",
     "retrying": "Retrying…",
-    "inUseMessage": "Another app is using the camera. Close that app, then try again.",
-    "startFailed": "The camera could not start. Try again in a moment.",
+    "inUseMessage": "Another app is using the camera. Close it and try again.",
+    "startFailed": "The camera couldn't start. Please try again in a moment.",
     "retry": "Retry",
-    "looking": "Looking for camera",
-    "waiting": "The front camera is not available yet. Please wait a moment."
+    "looking": "Looking for the camera",
+    "waiting": "The front camera isn't ready yet. Just a moment…"
   },
   "donation": {
-    "intro": "MirrorVue is free, with no ads, and fully functional for everyone!",
-    "support": "If you find the app useful, you can support the development through a voluntary donation.",
-    "connecting": "Connecting to Google Play...",
+    "intro": "MirrorVue is free and has no ads. Every feature is there for everyone.",
+    "support": "If MirrorVue is useful to you, a small donation helps us keep working on it.",
+    "connecting": "Connecting to Google Play…",
     "retry": "Try again",
     "empty": "Donations are temporarily unavailable.",
     "unavailable": "Donations are temporarily unavailable. Please try again later.",
-    "pending": "Your donation is still being processed by Google Play.",
-    "unconfirmed": "The donation could not be confirmed.",
-    "thanks": "Thank you for supporting MirrorVue!",
-    "unfinished": "The purchase was completed, but it could not be finalized yet.",
-    "failed": "The donation could not be completed.",
-    "startFailed": "Unable to start the donation.",
+    "pending": "Google Play is still processing your donation.",
+    "unconfirmed": "We couldn't confirm your donation.",
+    "thanks": "Thanks for supporting MirrorVue!",
+    "unfinished": "Your payment went through, but it hasn't been confirmed yet.",
+    "failed": "The donation couldn't be completed.",
+    "startFailed": "The donation couldn't be started.",
     "networkError": "Check your internet connection and try again."
   }
 }

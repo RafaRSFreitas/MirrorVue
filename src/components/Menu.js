@@ -10,6 +10,7 @@ import About from "./About";
 import DonationPanel from "./DonationPanel";
 import Settings from "./Settings";
 import ModalShell from "./ModalShell";
+import GestureIcon from "./GestureIcon";
 import { useSettings } from "../SettingsContext";
 import {
   CONTROL_BACKGROUND,
@@ -128,9 +129,13 @@ export default function Menu() {
 
       {/* Explain the mirror gestures in the same panel used for the other menu options. */}
       <ModalShell visible={isGesturesOpen} title={strings.menu.gestures} onClose={() => setIsGesturesOpen(false)}>
-        <Text style={styles.instruction}>{strings.gestures.doubleTap}</Text>
-        <Text style={styles.instruction}>{strings.gestures.zoom}</Text>
-        <Text style={styles.instruction}>{strings.gestures.brightness}</Text>
+        {/* Pair each instruction with an icon that illustrates the gesture. */}
+        {["doubleTap", "zoom", "brightness"].map((gesture) => (
+          <View key={gesture} style={styles.gestureRow}>
+            <GestureIcon name={gesture} />
+            <Text style={styles.instruction}>{strings.gestures[gesture]}</Text>
+          </View>
+        ))}
       </ModalShell>
 
       {/* Display the DonationPanel when the user chooses Buy me a coffee. */}
@@ -190,10 +195,19 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
 
+  // Place each gesture icon beside its instruction.
+  gestureRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 18,
+  },
+
+  // Let the instruction wrap in the space left beside the icon.
   instruction: {
+    flex: 1,
     color: "white",
     fontSize: 16,
     lineHeight: 23,
-    marginBottom: 12,
+    marginLeft: 16,
   },
 });

@@ -15,7 +15,7 @@ export default function About({ visible, onClose }) {
       <Text style={styles.text}>{strings.about.version} {APP_VERSION}</Text>
 
       {/* Identify the developer responsible for the application. */}
-      <Text style={styles.text}>{strings.about.developer} Rafael R. S. Freitas</Text>
+      <Text style={styles.text}>{strings.about.developer} Two Cats Lab</Text>
 
       {/* Briefly describe the purpose of the application. */}
       <Text style={styles.description}>

@@ -9,24 +9,24 @@
   "settings": {
     "language": "Idioma",
     "allowLandscape": "Permitir el modo horizontal",
-    "landscapeDescription": "La pantalla de la aplicación gira cuando giras el dispositivo.",
+    "landscapeDescription": "La pantalla gira cuando pones el dispositivo en horizontal.",
     "keepAwake": "Mantener la pantalla encendida",
-    "awakeDescription": "Evita que la pantalla se atenúe o se apague mientras usas MirrorVue."
+    "awakeDescription": "Evita que la pantalla se oscurezca o se bloquee mientras MirrorVue está abierto."
   },
   "gestures": {
-    "doubleTap": "Toca dos veces el espejo para mostrar u ocultar los controles.",
-    "zoom": "Con la cámara en directo, separa dos dedos para ampliar la imagen. Acércalos para reducir el zoom.",
-    "brightness": "Con la cámara en directo, desliza dos dedos juntos hacia arriba para aumentar el brillo o hacia abajo para reducirlo."
+    "doubleTap": "Toca dos veces en cualquier parte del espejo para mostrar u ocultar los controles.",
+    "zoom": "Separa dos dedos para acercar la imagen o júntalos, como una pinza, para alejarla.",
+    "brightness": "Desliza dos dedos hacia arriba para dar más brillo a la pantalla o hacia abajo para atenuarla."
   },
   "about": {
     "version": "Versión",
     "developer": "Desarrollador:",
-    "description": "MirrorVue usa la cámara frontal para convertir tu dispositivo Android en un espejo digital a pantalla completa.",
-    "privacy": "Privacidad: la imagen de la cámara se muestra en tu dispositivo. MirrorVue no envía ni transmite fotos ni vídeos."
+    "description": "MirrorVue usa la cámara frontal para convertir tu Android en un espejo a pantalla completa.",
+    "privacy": "Privacidad: tu imagen nunca sale de tu dispositivo. MirrorVue no la sube ni la comparte."
   },
   "camera": {
     "permissionTitle": "Se necesita acceso a la cámara",
-    "permissionMessage": "MirrorVue necesita usar la cámara para mostrar tu reflejo. Permite el acceso para continuar.",
+    "permissionMessage": "MirrorVue usa la cámara frontal como espejo. Permite el acceso para continuar.",
     "allowAccess": "Permitir acceso a la cámara",
     "openSettings": "Abrir los ajustes",
     "inUse": "Cámara en uso",
@@ -36,19 +36,19 @@
     "startFailed": "No se ha podido iniciar la cámara. Vuelve a intentarlo en unos instantes.",
     "retry": "Reintentar",
     "looking": "Buscando la cámara",
-    "waiting": "La cámara frontal aún no está disponible. Espera un momento."
+    "waiting": "La cámara frontal aún no está lista. Un momento…"
   },
   "donation": {
-    "intro": "¡MirrorVue es gratis, sin anuncios y con todas las funciones disponibles para todos!",
-    "support": "Si la aplicación te resulta útil, puedes apoyar su desarrollo con una donación voluntaria.",
+    "intro": "MirrorVue es gratis y no tiene anuncios. Todas las funciones están disponibles para todos.",
+    "support": "Si MirrorVue te resulta útil, una donación nos ayuda a seguir mejorándolo.",
     "connecting": "Conectando con Google Play…",
     "retry": "Volver a intentar",
     "empty": "Las donaciones no están disponibles temporalmente.",
     "unavailable": "Las donaciones no están disponibles temporalmente. Vuelve a intentarlo más tarde.",
     "pending": "Google Play aún está procesando tu donación.",
     "unconfirmed": "No se ha podido confirmar la donación.",
-    "thanks": "¡Gracias por apoyar a MirrorVue!",
-    "unfinished": "La compra se ha completado, pero la confirmación final sigue pendiente.",
+    "thanks": "¡Muchas gracias por tu apoyo!",
+    "unfinished": "El pago se ha realizado, pero aún no se ha podido confirmar.",
     "failed": "No se ha podido completar la donación.",
     "startFailed": "No se ha podido iniciar la donación.",
     "networkError": "Comprueba tu conexión a internet y vuelve a intentarlo."

@@ -26,6 +26,7 @@
     },
     "plugins": [
       "./plugins/withMirrorSplash",
+      "./plugins/withReleaseSize",
       "react-native-edge-to-edge",
       "expo-iap",
       "expo-font",
