@@ -1,36 +1,30 @@
 # MirrorVue
 
-MirrorVue is a lightweight Android digital mirror built with Expo and React Native. It uses the front-facing camera to provide a fullscreen, horizontally mirrored preview with simple controls for zoom, screen brightness, freezing the image, selecting between available front-facing lenses, and supporting the project through optional Google Play donations.
+MirrorVue is a lightweight Android digital mirror built with Expo and React Native. It shows the front camera as a fullscreen, horizontally mirrored preview, with simple controls for zoom, screen brightness, a front flash, freezing the image and switching between front lenses. The app is free, has no ads, and accepts optional donations through Google Play.
 
-The project is designed as a private, ad-free utility: the camera preview is local, and the app does not upload images or video.
-
-The core mirror works without internet access. Internet access is only needed when the user opens the donation panel and uses Google Play Billing.
+The camera preview stays on the device: MirrorVue does not upload images or video. The mirror works offline. Internet access is only needed when the user opens the donation panel.
 
 ## Current Features
 
-- **Fullscreen mirror preview** - The front camera is horizontally mirrored and displayed edge to edge. The app currently locks the interface to portrait.
-- **Camera permission request** - Camera access is requested on first use.
-- **Zoom control** - An animated horizontal slider maps to the selected camera's zoom range, capped at 4x or the device maximum, whichever is lower. Updates are throttled for smooth interaction.
-- **Brightness control** - An animated vertical slider changes the device screen brightness while the app is in use.
-- **Freeze and unfreeze** - Freezing pauses the live camera and displays a captured frame. Unfreezing removes the temporary snapshot file and resumes the preview, restoring the previous zoom when appropriate.
-- **Front lens selection** - When more than one front-facing camera is available, including virtual camera, a lens button appears in the top-left area. It cycles through the available front lenses, remembers the selected lens between sessions, and resets the zoom slider for the new lens.
-- **Top-left menu** - A hamburger menu opens a semi-transparent menu with Settings, About, and Buy me a coffee. The panels share a common modal shell (dimmed overlay, titled card, outside-tap and close-button dismissal).
-- **About screen** - About opens as a centered overlay with the app version, developer information, description, and privacy notice. Tapping outside the card or the close button dismisses it.
-- **Keep screen awake** - The screen stays awake while the app is in the foreground and can sleep normally after the app is backgrounded.
+- **Fullscreen mirror preview** - The front camera is horizontally mirrored and displayed edge to edge, in portrait by default.
+- **Camera permission and error screens** - Camera access is requested on first use. If it is denied, the app explains why it needs the camera and offers to open the system settings. If another app is using the camera, a retry screen is shown.
+- **Zoom control** - An animated horizontal slider maps to the selected camera's zoom range, capped at 4x or the device maximum, whichever is lower.
+- **Brightness control** - An animated vertical slider changes the screen brightness while the app is in use.
+- **Front flash** - A white frame lights up around the screen edges to illuminate the face, and the brightness is restored when it is turned off.
+- **Freeze and unfreeze** - Freezing pauses the live camera and shows a captured frame. Unfreezing, with the button or the Back key, deletes the temporary snapshot and resumes the preview.
+- **Front lens selection** - When the device has more than one front camera (including virtual ones), a lens button cycles through them and remembers the choice between sessions.
+- **Gestures** - Double-tap the mirror to show or hide the controls, pinch to zoom, and slide two fingers up or down to change the brightness. The Gestures menu explains each one with an icon.
+- **Settings** - Allow landscape mode, keep the screen awake, and choose the language. Settings and the controls' visibility are remembered between sessions.
+- **Languages** - English, Portuguese (Brazil) and Spanish.
+- **Menu and About** - The top-left menu opens Settings, Gestures, About and the donation panel, all built on a shared modal panel.
 - **App lifecycle handling** - The camera pauses in the background and resumes in the foreground.
-- **Setting controls** - Allows the user to control the landscape rotation and the keep-screen awake.
-- **Eye Icon** - Show or hide the controls.
 
 ## Product Direction
 
-The revised product is intended to remain simple, local, and comfortable for one-handed use. The next controls and behaviors are planned around that goal:
+MirrorVue should stay simple, private and comfortable to use with one hand. Planned work:
 
-- A permission-denied screen with retry and system-settings actions.
-- Camera-in-use error handling with a retry action.
-- A static in-memory freeze implementation so freezing never creates a file on disk.
-- Larger touch targets and sufficient contrast for basic accessibility.
-
-These items describe the target behavior and are not all implemented yet.
+- Freeze the image in memory, so no snapshot file is ever written to disk.
+- Larger touch targets and better contrast for accessibility.
 
 ## Tech Stack
 
@@ -41,80 +35,103 @@ These items describe the target behavior and are not all implemented yet.
 | Camera | [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera) v5 |
 | Animations | react-native-reanimated v4 |
 | Gestures | react-native-gesture-handler |
+| Icons | react-native-svg and FontAwesome |
+| Storage | AsyncStorage |
 | Google Play donations | expo-iap and Google Play Billing |
 | Fullscreen | react-native-edge-to-edge |
-| Orientation | expo-screen-orientation |
-| Platform | Android (iOS untested, expected to work with minimal changes) |
+| Device features | expo-brightness, expo-keep-awake, expo-screen-orientation |
+| Platform | Android (iOS is untested) |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 20.19.4+
-- JDK 17 — set `JAVA_HOME` to a JDK 17 installation (e.g. `C:\Program Files\Java\jdk-17`); Android Studio bundles one under `jbr/` so this is usually satisfied if you build from the IDE, but CLI builds require it explicitly
-- Android Studio with a configured emulator or a physical Android device (API 26+)
-- Android SDK — `expo run:android` needs the Android SDK; either set the `ANDROID_HOME` environment variable or ensure `android/local.properties` contains `sdk.dir=C:\\<your-sdk-path>`
-- Expo Development Build (this app uses native camera modules and cannot run in Expo Go)
+- Node.js 20.19.4 or newer
+- JDK 17, with `JAVA_HOME` pointing to it. Use JDK 17 specifically: recent Android Studio versions bundle JDK 25 under `jbr/`, which breaks the native build.
+- The Android SDK, found through the `ANDROID_HOME` environment variable or `sdk.dir` in `android/local.properties`
+- A physical Android device or an emulator (Android 7.0, API 24 or newer)
+- An Expo Development Build: the app uses native camera modules, so it cannot run in Expo Go
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/MirrorVue.git
+git clone https://github.com/RafaRSFreitas/MirrorVue.git
 cd MirrorVue
 
 # Install dependencies
 npm install
 
-# Generate the native Android project (--clean regenerates from scratch, avoiding stale native folders)
+# Generate the native Android project (--clean starts from scratch, avoiding stale native folders)
 npx expo prebuild --clean
 
-# Run on Android
+# Build and run on a connected device or emulator
 npx expo run:android
 ```
 
-> **Note:** `android/` is generated by `prebuild` and is gitignored. On a fresh clone, `expo run:android` requires the Android SDK to be discoverable (`ANDROID_HOME` env var or `android/local.properties`), and the Gradle wrapper (Gradle 9.3.1) requires JDK 17+.
+> **Note:** `android/` is generated by `prebuild` and is gitignored. Native settings belong in `app.json` or in the config plugins under `plugins/`, because hand edits to `android/` are lost on the next `prebuild --clean`.
 
-### Build a Development APK (optional)
-
-This project does not yet include an `eas.json` configuration. To build a development APK, create an `eas.json` and set up an [Expo EAS](https://expo.dev/eas) account first:
+### Build a Release APK
 
 ```bash
-npx eas build:configure
-npx eas build --profile development --platform android
+npx expo prebuild --platform android
+cd android
+./gradlew assembleRelease
 ```
+
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+
+The `withReleaseSize` plugin keeps the release APK small. It builds only for ARM devices (`armeabi-v7a` and `arm64-v8a`) and turns on R8 code shrinking and resource shrinking. Because of the ARM-only setting, the release APK does not install on x86 emulators; use `npx expo run:android` for those.
+
+The release build is currently signed with the debug keystore. That works for installing the APK directly on a device, but Google Play requires your own upload key.
 
 ## Project Structure
 
 ```
 MirrorVue/
-├── App.js                          # Root component — immersive mode, portrait lock, keep-awake lifecycle
+├── App.js                          # Root component: settings provider, gesture root, system bars
 ├── index.js                        # Entry point
-├── app.json                        # Expo configuration
+├── app.json                        # Expo configuration and config plugins
+├── plugins/
+│   ├── withMirrorSplash.js         # Generates the Android splash screen from the app icon
+│   └── withReleaseSize.js          # Release APK size settings (ARM only, R8, resource shrinking)
+├── scripts/
+│   └── generate-icons.js           # Generates the app icons from the source artwork
 ├── src/
-│   ├── storageKeys.js              # Shared AsyncStorage keys used across screens
+│   ├── constants.js                # Sizes, positions and timings shared by several files
+│   ├── storage.js                  # AsyncStorage keys, default settings, load and save helpers
+│   ├── SettingsContext.js          # Loads, saves and applies settings (rotation, keep awake, language)
+│   ├── locales/                    # Translations: en, pt-BR and es
+│   ├── hooks/
+│   │   ├── useCameraErrors.js      # Camera error and interruption handling
+│   │   ├── useFrozenFrame.js       # Captures, shows and deletes the frozen frame
+│   │   ├── useMirrorGestures.js    # Double tap, pinch and two-finger slide gestures
+│   │   └── useSliderValue.js       # Shared animated value logic for the sliders
 │   └── components/
-│       ├── About.js                # Centered About modal built on ModalShell
-│       ├── BrightnessSlider.js     # Animated vertical brightness slider (gesture + reanimated)
+│       ├── About.js                # About panel: version, developer, description and privacy
+│       ├── BrightnessSlider.js     # Animated vertical brightness slider
 │       ├── CameraView.js           # Front camera orchestration: permissions, lens, zoom, freeze
-│       ├── DonationPanel.js        # Google Play donation products and purchase lifecycle
-│       ├── EyeButton.js            # Show / hide the overlay controls
-│       ├── FlashButton.js          # Virtual front flash with screen-edge light frame
-│       ├── FreezeButton.js         # Freeze / unfreeze toggle with snapshot handling
+│       ├── DonationPanel.js        # Google Play donation products and purchase flow
+│       ├── EyeButton.js            # Shows or hides the controls
+│       ├── FlashButton.js          # Front flash with a light frame around the screen edges
+│       ├── FreezeButton.js         # Freeze and unfreeze toggle
 │       ├── FrozenFrame.js          # Captured frame shown over the camera while frozen
-│       ├── LensButton.js           # Front-lens switch control with session persistence
-│       ├── Menu.js                 # Top-left menu, About navigation, Settings, donation navigation
-│       ├── ModalShell.js           # Shared overlay/panel/close/scroll scaffolding for modals
-│       ├── Settings.js             # Landscape rotation and keep-screen-awake preferences
-│       └── ZoomSlider.js           # Animated horizontal zoom slider (gesture + reanimated)
-└── assets/                         # App icons and splash screen assets
+│       ├── GestureIcon.js          # Icons that illustrate each gesture
+│       ├── LensButton.js           # Switches between front lenses
+│       ├── Menu.js                 # Top-left menu and the Gestures panel
+│       ├── MessageScreen.js        # Permission and camera error screens
+│       ├── ModalShell.js           # Shared panel for the menu screens
+│       ├── OutlinedIcon.js         # SVG icon with an outline that follows its shape
+│       ├── Settings.js             # Landscape, keep awake and language options
+│       └── ZoomSlider.js           # Animated horizontal zoom slider
+└── assets/                         # App icon and splash artwork
 ```
 
 ## Privacy
 
-The live camera feed is displayed locally and is not uploaded or transmitted. The Android configuration requests only `android.permission.CAMERA`. The optional DonationPanel uses Google Play Billing when the user chooses to donate; MirrorVue does not use an app-owned server or account system.
+The camera feed is displayed on the device and is never uploaded or transmitted. Camera access is the only permission the user is asked to grant. Donations go through Google Play Billing; MirrorVue has no server or account system of its own.
 
-The current freeze implementation uses a temporary snapshot file and deletes it when the preview is unfrozen. The target requirements call for replacing this with an in-memory freeze so no image is written to disk at all.
+Freezing currently writes a temporary snapshot file, which is deleted when the preview is unfrozen, including when the app returns from the background. Moving this to memory is planned.
 
 ## License
 
